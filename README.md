@@ -16,7 +16,8 @@ VR 課程作業。使用 Unity 和 XR Interaction Toolkit 做的小型解謎場�
 
 ```
 vrClassActivity/
-├── 1133516_1129.unitypackage   ← 匯出的 Unity Package（可直接匯入其他專案）
+├── 1133516_1129.unitypackage   ← Week 11：鑰匙 + 拉桿開門
+├── 1133516_1203.unitypackage   ← Week 13：歡迎面板、對話系統、NPC
 └── TheNewProject/              ← 完整 Unity 專案
     ├── Assets/
     │   ├── Week11/
@@ -96,6 +97,25 @@ vrClassActivity/
 | Rigidbody Freeze Position | 全部不勾 | 拉桿繞一端轉動時中心會移動，鎖住位置會讓拉桿轉不動 |
 | Rigidbody Freeze Rotation | X、Y | 只允許繞 Z 軸轉 |
 | Use Gravity | 關閉 | 避免拉桿自己掉下來觸發開門 |
+
+## Week 13：UI 與 NPC 對話
+
+在 `Assets/Week13/Week13.unity` 加入三個部分（以 `1133516_1203.unitypackage` 提供）：
+
+| 部分 | 物件 | 說明 |
+|---|---|---|
+| 歡迎面板 | WelcomeCanvas | XR UI Canvas，顯示玩法說明，按 **Got it!** 關閉 |
+| 對話系統 | DialogueCanvas + `DialogueManager.cs` | 說話者名稱、逐字打出的對話、Next / Close 按鈕 |
+| NPC | NPC（Mixamo 角色） | `NPC_Animator`：Idle ⇄ Talking，用 `IsTalking` 參數切換 |
+
+### 互動方式
+
+- 玩家走到 NPC **2 公尺內**，才會出現 **Talk to the Guide** 按鈕
+- 按下後對話框打開、NPC 播放 Talking 動畫，文字逐字顯示
+- 文字還在打時按 Next 會直接顯示整句；最後一句按 **Close** 關閉，NPC 回到 Idle
+- 對話中走遠，對話會自動關閉
+
+`.unitypackage` 檔案約 84 MB，超過 GitHub 網頁上傳的 25 MB 上限，所以用 `git push` 上傳。
 
 ## 常見問題
 
