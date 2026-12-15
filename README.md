@@ -117,6 +117,29 @@ vrClassActivity/
 
 `.unitypackage` 檔案約 84 MB，超過 GitHub 網頁上傳的 25 MB 上限，所以用 `git push` 上傳。
 
+## Week 14：在電腦上玩（Windows 版）
+
+專案可以輸出成 Windows 遊戲，不需要頭盔，用鍵盤滑鼠操作：
+
+| 設定 | 值 |
+|---|---|
+| Scenes In Build | `Assets/Week13/Week13.unity` |
+| XR Plug-in Management（PC 分頁） | 不勾選 OpenXR |
+| XR Interaction Toolkit | 勾選 Use XR Device Simulator in scenes，取消 Instantiate In Editor Only |
+| Product Name | SYSTEM PUZZLE VR |
+| 視窗 | Windowed，1280 × 720 |
+
+輸出位置是專案資料夾裡的 `Build Windows/`（沒有上傳）。要給別人玩時，請壓縮**整個資料夾**，只傳 `.exe` 無法執行。
+
+| 動作 | 按鍵 |
+|---|---|
+| 轉動視角 | 按住滑鼠右鍵移動 |
+| 移動 | W / A / S / D |
+| 切換頭部／手把 | Tab |
+| 點按鈕（Got it!、Talk to the Guide、Next） | 滑鼠左鍵 |
+| 抓鑰匙、拉拉桿 | 按住 G |
+| 關閉遊戲 | Alt + F4 |
+
 ## 常見問題
 
 - **打開專案出現 Package Manager Error**：大多是用了 Unity 6 開啟。請改用 2023.2.22f1，不要在檔案總管直接雙擊 `.unity` 檔。
